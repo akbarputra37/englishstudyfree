@@ -14,7 +14,7 @@
  * working offline afterwards.
  * ========================================================== */
 
-const VERSION  = 'v1.0.1';
+const VERSION  = 'v1.1.0';
 const SHELL    = 'app-shell-' + VERSION;   // pre-cached site files
 const HOARD    = 'hoard-' + VERSION;       // user-visited pages/assets (CacheFirst, archive-style)
 
@@ -26,6 +26,9 @@ const PRECACHE = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',
+  './offline.html',
+  './icons/icon-maskable-192.png',
+  './icons/icon-maskable-512.png',
   './icons/favicon-64.png',
   './AkbarPutra37_Favicon.png',
   './back_to_top_button1.png'
@@ -70,7 +73,9 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(request)
         .then((res) => { stash(HOARD, request, res.clone()); return res; })
-        .catch(() => caches.match(request).then((r) => r || caches.match('./index.html')))
+        .catch(() => caches.match(request, { ignoreSearch: true })
+          .then((r) => r || caches.match('./index.html'))
+          .then((r) => r || caches.match('./offline.html')))
     );
     return;
   }
