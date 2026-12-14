@@ -1,8 +1,8 @@
 {
-  "name": "english-study-links",
+  "name": "english-study-free",
   "version": "1.0.0",
   "private": true,
-  "description": "English Study Links — static PWA (no build step)",
+  "description": "English Study Free — static PWA (no build step)",
   "scripts": {
     "start": "npx serve ."
   }

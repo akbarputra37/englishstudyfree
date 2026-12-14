@@ -1,7 +1,7 @@
 {
   "id": "./index.html",
-  "name": "English Study Links",
-  "short_name": "English Study",
+  "name": "English Study Free",
+  "short_name": "English Study Free",
   "description": "Vocabulary lists, lessons, conversation practice and video resources — all in one place.",
   "start_url": "./index.html?source=pwa",
   "scope": "./",

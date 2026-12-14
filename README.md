@@ -1,6 +1,6 @@
-# English Study Links
+# English Study Free
 
-A single-page static site — a personal dashboard of English study links, grouped
+A single-page static site — a personal dashboard of English study free, grouped
 into sections (PDF English, English Lessons, English Talk, English Ytube). Pure
 HTML/CSS/JS, no build step, no dependencies.
 
@@ -21,7 +21,7 @@ Open Git Bash inside this folder and run:
 ```bash
 git init
 git add .
-git commit -m "Initial commit: English Study Links"
+git commit -m "Initial commit: English Study Free"
 git branch -M main
 ```
 
