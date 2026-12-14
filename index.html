@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#000000">
+<!-- ============ PWA additions (required for installability) ============ -->
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="English Study">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
+<!-- ==================================================================== -->
+<link rel="icon" href="AkbarPutra37_Favicon.png" type="image/png">
+<title>English Study Links</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-1: #000000;
+    --bg-2: #000000;
+    --bg-3: #000000;
+    --primary: #7F4C3C;
+    --secondary: #EDBC91;
+    --ink: #FFFFFF;
+    --ink-muted: #E8E8E8;
+    --accent: #EDBC91;
+    --accent-soft: rgba(237,188,145,0.14);
+    --pill-fill: rgba(255,255,255,0.035);
+    --pill-fill-strong: rgba(127,76,60,0.16);
+    --pill-border: rgba(255,255,255,0.09);
+    --pill-shadow: 0 6px 18px rgba(0,0,0,0.35);
+    --pill-shadow-hover: 0 10px 26px rgba(0,0,0,0.45), 0 0 0 1px var(--accent-soft), 0 0 22px rgba(237,188,145,0.10);
+  }
+
+  *{ box-sizing: border-box; }
+
+  html, body{
+    margin:0;
+    padding:0;
+    min-height:100%;
+  }
+
+  body{
+    font-family:'Inter', 'SFMono-Regular', Consolas, sans-serif;
+    line-height: 1.55;
+    color: var(--ink);
+    background-color: var(--bg-1);
+    background-image:
+      radial-gradient(circle at 18% 12%, rgba(237,188,145,0.07), transparent 40%),
+      url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNjAwIiB2aWV3Qm94PSIwIDAgNjAwIDYwMCI+PGNpcmNsZSBjeD0iMzgzLjciIGN5PSIxNS4wIiByPSIxLjAiIGZpbGw9IiNBQUFBQUEiIGZpbGwtb3BhY2l0eT0iMC40MiIvPjxjaXJjbGUgY3g9IjgzLjciIGN5PSI2MS41IiByPSIxLjYiIGZpbGw9IiNBQUFBQUEiIGZpbGwtb3BhY2l0eT0iMC44NyIvPjxjaXJjbGUgY3g9IjUyLjIiIGN5PSIyNTMuMiIgcj0iMC42IiBmaWxsPSIjQUFBQUFBIiBmaWxsLW9wYWNpdHk9IjAuMzIiLz48Y2lyY2xlIGN4PSIxMzkuNiIgY3k9IjM2MS4yIiByPSIxLjQiIGZpbGw9IiNBQUFBQUEiIGZpbGwtb3BhY2l0eT0iMC4zOSIvPjxjaXJjbGUgY3g9IjM4OS45IiBjeT0iMzI3LjAiIHI9IjAuOCIgZmlsbD0iI0FBQUFBQSIgZmlsbC1vcGFjaXR5PSIwLjU2Ii8+PGNpcmNsZSBjeD0iMTY2LjkiIGN5PSI1MjEuNiIgcj0iMS45IiBmaWxsPSIjQUFBQUFBIiBmaWxsLW9wYWNpdHk9IjAuODEiLz48Y2lyY2xlIGN4PSI0MTguOSIgY3k9IjIwNC4yIiByPSIwLjgiIGZpbGw9IiNBQUFBQUEiIGZpbGwtb3BhY2l0eT0iMC40Ii8+PGNpcmNsZSBjeD0iNDU4LjEiIGN5PSI2MS4zIiByPSIxLjIiIGZpbGw9IiNBQUFBQUEiIGZpbGwtb3BhY2l0eT0iMC4zMiIvPjxjaXJjbGUgY3g9IjUwOC41IiBjeT0iMzYyLjIiIHI9IjEuOSIgZmlsbD0iI0FBQUFBQSIgZmlsbC1vcGFjaXR5PSIwLjI4Ii8+PGNpcmNsZSBjeD0iMjc1LjciIGN5PSI3NC45IiByPSIxLjIiIGZpbGw9IiNBQUFBQUEiIGZpbGwtb3BhY2l0eT0iMC4zMSIvPjxjaXJjbGUgY3g9IjE3NS45IiBjeT0iMzc3LjIiIHI9IjEuOSIgZmlsbD0iI0FBQUFBQSIgZmlsbC1vcGFjaXR5PSIwLjUiLz48Y2lyY2xlIGN4PSIxMTUuNCIgY3k9IjQxLjciIHI9IjEuNiIgZmlsbD0iI0FBQUFBQSIgZmlsbC1vcGFjaXR5PSIwLjQxIi8+PGNpcmNsZSBjeD0iMTczLjYiIGN5PSI0Ny45IiByPSIwLjgiIGZpbGw9IiNBQUFBQUEiIGZpbGwtb3BhY2l0eT0iMC44NiIvPjxjaXJjbGUgY3g9IjIyOC4xIiBjeT0iMjcyLjAiIHI9IjEuOSIgZmlsbD0iI0FBQUFBQSIgZmlsbC1vcGFjaXR5PSIwLjUxIi8+PGNpcmNsZSBjeD0iMjIyLjEiIGN5PSIxMjUuNyIgcj0iMS4wIiBmaWxsPSIjQUFBQUFBIiBmaWxsLW9wYWNpdHk9IjAuNzQiLz48Y2lyY2xlIGN4PSI0MTAuMSIgY3k9IjQyLjgiIHI9IjEuNiIgZmlsbD0iI0FBQUFBQSIgZmlsbC1vcGFjaXR5PSIwLjM3Ii8+PGNpcmNsZSBjeD0iNDM3LjUiIGN5PSI5OC4wIiByPSIxLjIiIGZpbGw9IiNBQUFBQUEiIGZpbGwtb3BhY2l0eT0iMC40NCIvPjxjaXJjbGUgY3g9IjU1NS4yIiBjeT0iNDEyLjkiIHI9IjAuOCIgZmlsbD0iI0FBQUFBQSIgZmlsbC1vcGFjaXR5PSIwLjczIi8+PGNpcmNsZSBjeD0iNTA1LjciIGN5PSI0NjUuNiIgcj0iMC44IiBmaWxsPSIjQUFBQUFBIiBmaWxsLW9wYWNpdHk9IjAuODMiLz48Y2lyY2xlIGN4PSI0ODMuMCIgY3k9IjI0MC43IiByPSIwLjYiIGZpbGw9IiNBQUFBQUEiIGZpbGwtb3BhY2l0eT0iMC40Ii8+PGNpcmNsZSBjeD0iNTY1LjciIGN5PSI1MjUuOCIgcj0iMS4wIiBmaWxsPSIjQUFBQUFBIiBmaWxsLW9wYWNpdHk9IjAuNCIvPjxjaXJjbGUgY3g9IjI5OS41IiBjeT0iNTMwLjgiIHI9IjEuNiIgZmlsbD0iI0FBQUFBQSIgZmlsbC1vcGFjaXR5PSIwLjU3Ii8+PGNpcmNsZSBjeD0iMTU4LjkiIGN5PSIxNDguMCIgcj0iMS40IiBmaWxsPSIjQUFBQUFBIiBmaWxsLW9wYWNpdHk9IjAuNjMiLz48Y2lyY2xlIGN4PSI0NDguMiIgY3k9IjI1Ny4xIiByPSIxLjQiIGZpbGw9IiNBQUFBQUEiIGZpbGwtb3BhY2l0eT0iMC41MyIvPjxjaXJjbGUgY3g9IjEzMS42IiBjeT0iNTk4LjUiIHI9IjEuNCIgZmlsbD0iI0FBQUFBQSIgZmlsbC1vcGFjaXR5PSIwLjYiLz48Y2lyY2xlIGN4PSI0NTMuNSIgY3k9IjUxNi43IiByPSIwLjgiIGZpbGw9IiNBQUFBQUEiIGZpbGwtb3BhY2l0eT0iMC42OSIvPjxjaXJjbGUgY3g9IjQ3NS4yIiBjeT0iMjUzLjMiIHI9IjAuNiIgZmlsbD0iI0FBQUFBQSIgZmlsbC1vcGFjaXR5PSIwLjUyIi8+PGNpcmNsZSBjeD0iMzU3LjUiIGN5PSIyODAuOCIgcj0iMS4wIiBmaWxsPSIjQUFBQUFBIiBmaWxsLW9wYWNpdHk9IjAuOTMiLz48Y2lyY2xlIGN4PSI1MTYuNSIgY3k9IjYuOSIgcj0iMS42IiBmaWxsPSIjQUFBQUFBIiBmaWxsLW9wYWNpdHk9IjAuMzMiLz48Y2lyY2xlIGN4PSI1MzAuOSIgY3k9IjQ1MC41IiByPSIxLjkiIGZpbGw9IiNBQUFBQUEiIGZpbGwtb3BhY2l0eT0iMC43Ii8+PGNpcmNsZSBjeD0iNjYuOSIgY3k9IjI2MC45IiByPSIxLjIiIGZpbGw9IiNBQUFBQUEiIGZpbGwtb3BhY2l0eT0iMC4yNSIvPjxjaXJjbGUgY3g9IjQzMy4zIiBjeT0iNDMxLjgiIHI9IjEuNCIgZmlsbD0iI0FBQUFBQSIgZmlsbC1vcGFjaXR5PSIwLjc4Ii8+PGNpcmNsZSBjeD0iMzA0LjYiIGN5PSI2My44IiByPSIxLjYiIGZpbGw9IiNBQUFBQUEiIGZpbGwtb3BhY2l0eT0iMC40NiIvPjxjaXJjbGUgY3g9IjM4My40IiBjeT0iMzY1LjQiIHI9IjAuOCIgZmlsbD0iI0FBQUFBQSIgZmlsbC1vcGFjaXR5PSIwLjUxIi8+PGNpcmNsZSBjeD0iOTYuOSIgY3k9IjU3Mi4xIiByPSIxLjQiIGZpbGw9IiNBQUFBQUEiIGZpbGwtb3BhY2l0eT0iMC44OSIvPjxjaXJjbGUgY3g9IjM1OS40IiBjeT0iMjkzLjIiIHI9IjAuNiIgZmlsbD0iI0FBQUFBQSIgZmlsbC1vcGFjaXR5PSIwLjkiLz48Y2lyY2xlIGN4PSI1MjcuMiIgY3k9IjQ5OS4wIiByPSIxLjAiIGZpbGw9IiNBQUFBQUEiIGZpbGwtb3BhY2l0eT0iMC40MiIvPjxjaXJjbGUgY3g9IjE0NC41IiBjeT0iMzQwLjQiIHI9IjAuNiIgZmlsbD0iI0FBQUFBQSIgZmlsbC1vcGFjaXR5PSIwLjMxIi8+PGNpcmNsZSBjeD0iMjkxLjYiIGN5PSI0MS41IiByPSIxLjkiIGZpbGw9IiNBQUFBQUEiIGZpbGwtb3BhY2l0eT0iMC42MiIvPjxjaXJjbGUgY3g9Ijc1LjUiIGN5PSIzOTUuOSIgcj0iMS40IiBmaWxsPSIjQUFBQUFBIiBmaWxsLW9wYWNpdHk9IjAuMzciLz48Y2lyY2xlIGN4PSIzMTYuNiIgY3k9IjM2NC4wIiByPSIwLjgiIGZpbGw9IiNBQUFBQUEiIGZpbGwtb3BhY2l0eT0iMC45Ii8+PGNpcmNsZSBjeD0iNDUzLjIiIGN5PSI0MTMuOSIgcj0iMS42IiBmaWxsPSIjQUFBQUFBIiBmaWxsLW9wYWNpdHk9IjAuNDciLz48Y2lyY2xlIGN4PSI1OTcuMSIgY3k9IjM4OS45IiByPSIxLjIiIGZpbGw9IiNBQUFBQUEiIGZpbGwtb3BhY2l0eT0iMC44OCIvPjxjaXJjbGUgY3g9IjI3MC45IiBjeT0iMTQ4LjciIHI9IjAuNiIgZmlsbD0iI0FBQUFBQSIgZmlsbC1vcGFjaXR5PSIwLjQ5Ii8+PGNpcmNsZSBjeD0iMzUzLjAiIGN5PSIxMzguMSIgcj0iMC44IiBmaWxsPSIjQUFBQUFBIiBmaWxsLW9wYWNpdHk9IjAuMjYiLz48Y2lyY2xlIGN4PSI0MjQuNyIgY3k9IjM1LjMiIHI9IjAuNiIgZmlsbD0iI0FBQUFBQSIgZmlsbC1vcGFjaXR5PSIwLjg4Ii8+PGNpcmNsZSBjeD0iNTE1LjgiIGN5PSI0Mi41IiByPSIwLjgiIGZpbGw9IiNBQUFBQUEiIGZpbGwtb3BhY2l0eT0iMC40NCIvPjxjaXJjbGUgY3g9IjI5MS4yIiBjeT0iMzIzLjUiIHI9IjEuNiIgZmlsbD0iI0FBQUFBQSIgZmlsbC1vcGFjaXR5PSIwLjkiLz48Y2lyY2xlIGN4PSIzNDIuNiIgY3k9IjI4My42IiByPSIxLjkiIGZpbGw9IiNBQUFBQUEiIGZpbGwtb3BhY2l0eT0iMC41OCIvPjxjaXJjbGUgY3g9IjI0NC4yIiBjeT0iNTYuNiIgcj0iMS42IiBmaWxsPSIjQUFBQUFBIiBmaWxsLW9wYWNpdHk9IjAuNTUiLz48Y2lyY2xlIGN4PSIyNTQuMSIgY3k9IjI4MC4yIiByPSIxLjYiIGZpbGw9IiNBQUFBQUEiIGZpbGwtb3BhY2l0eT0iMC4yOSIvPjxjaXJjbGUgY3g9IjM5Mi4xIiBjeT0iMzg3LjciIHI9IjAuNiIgZmlsbD0iI0FBQUFBQSIgZmlsbC1vcGFjaXR5PSIwLjUzIi8+PGNpcmNsZSBjeD0iMjAzLjYiIGN5PSI1MTcuMCIgcj0iMC44IiBmaWxsPSIjQUFBQUFBIiBmaWxsLW9wYWNpdHk9IjAuMzgiLz48Y2lyY2xlIGN4PSIzMjEuOCIgY3k9Ijg0LjEiIHI9IjAuOCIgZmlsbD0iI0FBQUFBQSIgZmlsbC1vcGFjaXR5PSIwLjQ0Ii8+PGNpcmNsZSBjeD0iMTQ5LjkiIGN5PSI1NTQuMCIgcj0iMS4yIiBmaWxsPSIjQUFBQUFBIiBmaWxsLW9wYWNpdHk9IjAuODIiLz48Y2lyY2xlIGN4PSI1MTMuNiIgY3k9IjU4LjciIHI9IjEuNiIgZmlsbD0iI0FBQUFBQSIgZmlsbC1vcGFjaXR5PSIwLjk1Ii8+PGNpcmNsZSBjeD0iNTAxLjYiIGN5PSI1ODEuNCIgcj0iMS45IiBmaWxsPSIjQUFBQUFBIiBmaWxsLW9wYWNpdHk9IjAuODQiLz48Y2lyY2xlIGN4PSI5OS44IiBjeT0iMjkxLjQiIHI9IjAuOCIgZmlsbD0iI0FBQUFBQSIgZmlsbC1vcGFjaXR5PSIwLjg2Ii8+PGNpcmNsZSBjeD0iNTQxLjUiIGN5PSI5OC44IiByPSIwLjYiIGZpbGw9IiNBQUFBQUEiIGZpbGwtb3BhY2l0eT0iMC45NCIvPjxjaXJjbGUgY3g9IjE1OS4xIiBjeT0iNDcwLjQiIHI9IjEuMiIgZmlsbD0iI0FBQUFBQSIgZmlsbC1vcGFjaXR5PSIwLjQ1Ii8+PGNpcmNsZSBjeD0iNDE4LjAiIGN5PSI0MzguMyIgcj0iMS45IiBmaWxsPSIjQUFBQUFBIiBmaWxsLW9wYWNpdHk9IjAuNjQiLz48Y2lyY2xlIGN4PSI0MzEuMCIgY3k9IjkyLjkiIHI9IjEuMCIgZmlsbD0iI0FBQUFBQSIgZmlsbC1vcGFjaXR5PSIwLjQiLz48Y2lyY2xlIGN4PSIzNS4xIiBjeT0iNDQxLjQiIHI9IjAuNiIgZmlsbD0iI0FBQUFBQSIgZmlsbC1vcGFjaXR5PSIwLjc3Ii8+PGNpcmNsZSBjeD0iMzQuMyIgY3k9IjM1MC41IiByPSIxLjQiIGZpbGw9IiNBQUFBQUEiIGZpbGwtb3BhY2l0eT0iMC44OSIvPjxjaXJjbGUgY3g9IjMxOC43IiBjeT0iMzQuMSIgcj0iMS40IiBmaWxsPSIjQUFBQUFBIiBmaWxsLW9wYWNpdHk9IjAuMzEiLz48Y2lyY2xlIGN4PSIxMTEuNSIgY3k9IjM1Ny4wIiByPSIxLjYiIGZpbGw9IiNBQUFBQUEiIGZpbGwtb3BhY2l0eT0iMC44NSIvPjxjaXJjbGUgY3g9IjI0Mi4zIiBjeT0iNTY1LjAiIHI9IjEuNCIgZmlsbD0iI0FBQUFBQSIgZmlsbC1vcGFjaXR5PSIwLjQyIi8+PGNpcmNsZSBjeD0iMzU2LjciIGN5PSIzNzEuNiIgcj0iMS4yIiBmaWxsPSIjQUFBQUFBIiBmaWxsLW9wYWNpdHk9IjAuNzEiLz48Y2lyY2xlIGN4PSIzMzkuMSIgY3k9IjE4OS44IiByPSIxLjAiIGZpbGw9IiNBQUFBQUEiIGZpbGwtb3BhY2l0eT0iMC4zOSIvPjxjaXJjbGUgY3g9IjQyOS43IiBjeT0iMTQzLjIiIHI9IjEuMiIgZmlsbD0iI0FBQUFBQSIgZmlsbC1vcGFjaXR5PSIwLjM0Ii8+PGNpcmNsZSBjeD0iMzg3LjMiIGN5PSIyNzQuMyIgcj0iMS45IiBmaWxsPSIjQUFBQUFBIiBmaWxsLW9wYWNpdHk9IjAuOTEiLz48Y2lyY2xlIGN4PSI1LjYiIGN5PSIzNzIuNyIgcj0iMS40IiBmaWxsPSIjQUFBQUFBIiBmaWxsLW9wYWNpdHk9IjAuOTUiLz48Y2lyY2xlIGN4PSI0NC4wIiBjeT0iMTI3LjkiIHI9IjEuMCIgZmlsbD0iI0FBQUFBQSIgZmlsbC1vcGFjaXR5PSIwLjM0Ii8+PGNpcmNsZSBjeD0iMjA5LjQiIGN5PSI0MS4zIiByPSIwLjgiIGZpbGw9IiNBQUFBQUEiIGZpbGwtb3BhY2l0eT0iMC41MSIvPjxjaXJjbGUgY3g9Ijk0LjYiIGN5PSI1MDAuMiIgcj0iMS42IiBmaWxsPSIjQUFBQUFBIiBmaWxsLW9wYWNpdHk9IjAuNDYiLz48Y2lyY2xlIGN4PSI1OTAuMyIgY3k9IjQ4NC4zIiByPSIxLjQiIGZpbGw9IiNBQUFBQUEiIGZpbGwtb3BhY2l0eT0iMC4yNiIvPjxjaXJjbGUgY3g9IjQ5MC4zIiBjeT0iMTc5LjYiIHI9IjEuNiIgZmlsbD0iI0FBQUFBQSIgZmlsbC1vcGFjaXR5PSIwLjMyIi8+PGNpcmNsZSBjeD0iNTI2LjkiIGN5PSIxNTguNyIgcj0iMC42IiBmaWxsPSIjQUFBQUFBIiBmaWxsLW9wYWNpdHk9IjAuNzciLz48Y2lyY2xlIGN4PSI5My4zIiBjeT0iMTY5LjEiIHI9IjAuOCIgZmlsbD0iI0FBQUFBQSIgZmlsbC1vcGFjaXR5PSIwLjc1Ii8+PGNpcmNsZSBjeD0iMTIyLjIiIGN5PSIzODAuNSIgcj0iMS4wIiBmaWxsPSIjQUFBQUFBIiBmaWxsLW9wYWNpdHk9IjAuNiIvPjxjaXJjbGUgY3g9IjE1MC43IiBjeT0iNTQ0LjkiIHI9IjAuNiIgZmlsbD0iI0FBQUFBQSIgZmlsbC1vcGFjaXR5PSIwLjMxIi8+PGNpcmNsZSBjeD0iMjU0LjEiIGN5PSIxNjYuMCIgcj0iMC42IiBmaWxsPSIjQUFBQUFBIiBmaWxsLW9wYWNpdHk9IjAuNDgiLz48Y2lyY2xlIGN4PSI3OC41IiBjeT0iNTg3LjkiIHI9IjAuOCIgZmlsbD0iI0FBQUFBQSIgZmlsbC1vcGFjaXR5PSIwLjc3Ii8+PGNpcmNsZSBjeD0iMzMxLjAiIGN5PSIyNTYuNiIgcj0iMC42IiBmaWxsPSIjQUFBQUFBIiBmaWxsLW9wYWNpdHk9IjAuMzMiLz48Y2lyY2xlIGN4PSI1NjcuMCIgY3k9IjQxNC42IiByPSIwLjgiIGZpbGw9IiNBQUFBQUEiIGZpbGwtb3BhY2l0eT0iMC42MyIvPjxjaXJjbGUgY3g9IjUwMC44IiBjeT0iMzQ5LjUiIHI9IjAuOCIgZmlsbD0iI0FBQUFBQSIgZmlsbC1vcGFjaXR5PSIwLjU1Ii8+PGNpcmNsZSBjeD0iMjUuMSIgY3k9IjIxOC44IiByPSIxLjkiIGZpbGw9IiNBQUFBQUEiIGZpbGwtb3BhY2l0eT0iMC45MyIvPjxjaXJjbGUgY3g9IjIzLjkiIGN5PSIyMTQuNyIgcj0iMS42IiBmaWxsPSIjQUFBQUFBIiBmaWxsLW9wYWNpdHk9IjAuNDIiLz48Y2lyY2xlIGN4PSI2MS43IiBjeT0iNDY4LjEiIHI9IjEuOSIgZmlsbD0iI0FBQUFBQSIgZmlsbC1vcGFjaXR5PSIwLjUzIi8+PGNpcmNsZSBjeD0iMzcyLjQiIGN5PSI5Mi43IiByPSIwLjgiIGZpbGw9IiNBQUFBQUEiIGZpbGwtb3BhY2l0eT0iMC44NiIvPjwvc3ZnPg=="),
+      linear-gradient(160deg, var(--bg-2) 0%, var(--bg-1) 55%, var(--bg-3) 100%);
+    background-size: auto, 600px 600px, auto;
+    background-attachment: fixed;
+    display:flex;
+    justify-content:center;
+    padding: 44px 16px 80px;
+  }
+
+  .page{
+    width:100%;
+    max-width: 480px;
+  }
+
+  .section{
+    display:flex;
+    flex-direction:column;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .pill{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding: 16px 22px;
+    border-radius: 10px;
+    border: 1px solid var(--pill-border);
+    box-shadow: var(--pill-shadow);
+  }
+
+  .header-pill{
+    background: var(--pill-fill-strong);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .header-pill::before{
+    content: "// ";
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .link-pill{
+    background: var(--pill-fill);
+    font-weight: 500;
+    font-size: 15px;
+    letter-spacing: 0.02em;
+    color: var(--ink-muted);
+    text-decoration:none;
+    cursor:pointer;
+    transition: transform .16s ease, box-shadow .16s ease, background .16s ease, color .16s ease, border-color .16s ease;
+    word-break: break-word;
+  }
+
+  .link-pill:hover,
+  .link-pill:focus-visible{
+    transform: translateY(-2px);
+    box-shadow: var(--pill-shadow-hover);
+    background: var(--pill-fill-strong);
+    color: var(--ink);
+    border-color: rgba(237,188,145,0.35);
+  }
+  .link-pill:active{
+    transform: translateY(0);
+  }
+  .link-pill:focus-visible{
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .divider{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding: 18px 22px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    border: 1px solid var(--pill-border);
+    background: var(--pill-fill);
+    box-shadow: var(--pill-shadow);
+  }
+  .divider span{
+    width:100%;
+    border-top: 2px dashed rgba(237,188,145,0.28);
+  }
+
+  .footer{
+    text-align:center;
+    margin-top: 24px;
+    font-size: 14px;
+    color: var(--ink-muted);
+    letter-spacing: 0.01em;
+  }
+  .footer a{
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .footer a:hover,
+  .footer a:focus-visible{
+    text-decoration: underline;
+  }
+
+  .footer-credit{
+    margin-top: 10px;
+  }
+
+  .back-to-top{
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 1000;
+    width: clamp(40px, 12vw, 56px);
+    padding: 0;
+    border: 0;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+    line-height: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .back-to-top img{
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .back-to-top:focus-visible{
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+
+  /* Additions for English Study Links (elements that don't exist in the reference page) */
+  .intro{
+    text-align:center;
+    margin: 0 0 28px;
+  }
+  .intro h1{
+    margin: 0 0 10px;
+    font-size: clamp(26px, 7vw, 32px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .intro p{
+    margin: 0;
+    font-size: 15px;
+    color: var(--ink-muted);
+  }
+  h2.header-pill{
+    margin: 0;
+  }
+  .link-pill{
+    flex-direction: column;
+    gap: 4px;
+  }
+  .link-name{
+    display:block;
+  }
+  .link-domain{
+    display:block;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    color: var(--ink-muted);
+    opacity: .7;
+  }
+  .link-pill:hover .link-domain,
+  .link-pill:focus-visible .link-domain{
+    opacity: 1;
+  }
+
+  @media (max-width: 380px){
+    .pill{
+      padding: 14px 16px;
+      font-size: 13px;
+    }
+    body{ padding: 32px 12px 60px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .link-pill{ transition: none; }
+  }
+
+  /* ===== Embedded PDF reader (Adobe Acrobat) ===== */
+  .pdf-reader-overlay{
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    background: #000000;
+  }
+  .pdf-reader-overlay[hidden]{ display: none; }
+  .pdf-reader-bar{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--pill-border);
+    background: var(--pill-fill-strong);
+    flex: 0 0 auto;
+  }
+  .pdf-reader-title{
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .pdf-reader-close{
+    flex: 0 0 auto;
+    padding: 8px 18px;
+    border-radius: 10px;
+    border: 1px solid rgba(237,188,145,0.35);
+    background: var(--pill-fill-strong);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: transform .16s ease, box-shadow .16s ease;
+  }
+  .pdf-reader-close:hover,
+  .pdf-reader-close:focus-visible{
+    transform: translateY(-1px);
+    box-shadow: var(--pill-shadow-hover);
+  }
+  .pdf-reader-close:focus-visible{
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .pdf-reader-view{
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  .pdf-reader-view iframe{
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: #1a1a1a;
+  }
+  body.pdf-reading{ overflow: hidden; }
+</style>
+</head>
+<body>
+  <div class="page">
+
+    <header class="intro">
+      <h1>English Study Links</h1>
+      <p style="font-size: 10px;">Vocabulary lists, lessons, conversation practice <br> and video resources — all in one place.</p>
+    </header>
+
+    <section class="section">
+      <h2 class="pill header-pill">PDF English</h2>
+      <a class="pill link-pill" href="https://1168-words.hostmora.app/" target="_blank" rel="noopener noreferrer">
+        <span class="link-name">1168 Words</span>
+        <span class="link-domain">1168-words.hostmora.app</span>
+      </a>
+      <a class="pill link-pill" href="https://scratchy-juice-ugmyw.hostmora.app/" target="_blank" rel="noopener noreferrer">
+        <span class="link-name">English Learn</span>
+        <span class="link-domain">scratchy-juice-ugmyw.hostmora.app</span>
+      </a>
+      <a class="pill link-pill" href="https://500-slang.hostmora.app/" target="_blank" rel="noopener noreferrer">
+        <span class="link-name">500 Slangs</span>
+        <span class="link-domain">500-slang.hostmora.app</span>
+      </a>
+      <a class="pill link-pill pdf-embed-link" href="https://learningenglandblog.wordpress.com/wp-content/uploads/2018/04/650_english_phrases_for_everyday_speaking.pdf" data-pdf-url="https://learningenglandblog.wordpress.com/wp-content/uploads/2018/04/650_english_phrases_for_everyday_speaking.pdf" data-pdf-name="600 Phrases PDF">
+        <span class="link-name">600 Phrases</span>
+        <span class="link-domain">learningenglandblog.wordpress.com</span>
+      </a>
+      <a class="pill link-pill pdf-embed-link" href="https://corporate.lowes.com/sites/lowes-corp/files/2020-01/manhattan_prep_1000_gre_words_.pdf" data-pdf-url="https://corporate.lowes.com/sites/lowes-corp/files/2020-01/manhattan_prep_1000_gre_words_.pdf" data-pdf-name="Manhattan Prep PDF">
+        <span class="link-name">Manhattan Prep</span>
+        <span class="link-domain">corporate.lowes.com</span>
+      </a>
+    </section>
+    <div class="divider" aria-hidden="true"><span></span></div>
+
+    <section class="section">
+      <h2 class="pill header-pill">English Lessons</h2>
+      <a class="pill link-pill" href="https://labs.google/lll/en" target="_blank" rel="noopener noreferrer">
+        <span class="link-name">G-English Lessons</span>
+        <span class="link-domain">labs.google</span>
+      </a>
+      <a class="pill link-pill" href="https://www.learn-english-online.org/" target="_blank" rel="noopener noreferrer">
+        <span class="link-name">English Learn</span>
+        <span class="link-domain">learn-english-online.org</span>
+      </a>
+    </section>
+    <div class="divider" aria-hidden="true"><span></span></div>
+
+    <section class="section">
+      <h2 class="pill header-pill">English Talk</h2>
+      <a class="pill link-pill" href="https://app.sesame.com/" target="_blank" rel="noopener noreferrer">
+        <span class="link-name">Talk Sesame</span>
+        <span class="link-domain">app.sesame.com</span>
+      </a>
+      <a class="pill link-pill" href="https://tandem.net/en" target="_blank" rel="noopener noreferrer">
+        <span class="link-name">Talk Tandem</span>
+        <span class="link-domain">tandem.net</span>
+      </a>
+      <a class="pill link-pill" href="https://www.hellotalk.com/en" target="_blank" rel="noopener noreferrer">
+        <span class="link-name">Hello Talk</span>
+        <span class="link-domain">hellotalk.com</span>
+      </a>
+    </section>
+    <div class="divider" aria-hidden="true"><span></span></div>
+
+    <section class="section">
+      <h2 class="pill header-pill">English Ytube</h2>
+      <a class="pill link-pill" href="https://youtube.com/playlist?list=PLbJUQGvdfnXs&si=ySAKc6qmZWF_3RCP" target="_blank" rel="noopener noreferrer">
+        <span class="link-name">Video Learn</span>
+        <span class="link-domain">youtube.com</span>
+      </a>
+    </section>
+    <div class="divider" aria-hidden="true"><span></span></div>
+
+    <section class="section">
+      <h2 class="pill header-pill">English UK</h2>
+      <a class="pill link-pill" href="https://www.bbc.co.uk/learningenglish/" target="_blank" rel="noopener noreferrer">
+        <span class="link-name">BBC Englearn</span>
+        <span class="link-domain">bbc.co.uk</span>
+      </a>
+      <a class="pill link-pill" href="https://teacherluke.co.uk/" target="_blank" rel="noopener noreferrer">
+        <span class="link-name">teacherluke</span>
+        <span class="link-domain">teacherluke.co.uk</span>
+      </a>
+      <a class="pill link-pill" href="https://www.bbc.co.uk/programmes/p02pc9tn/episodes/downloads" target="_blank" rel="noopener noreferrer">
+        <span class="link-name">BBC Podlearn</span>
+        <span class="link-domain">bbc.co.uk</span>
+      </a>
+    </section>
+    <div class="divider" aria-hidden="true"><span></span></div>
+
+    <div class="footer" style="font-size: 11px;">Tap any button to open the link in a new tab.</div>
+    <div class="footer footer-credit">Made For Work ✨ With ❤️ by <a href="https://akbarputra.vercel.app/" target="_blank" rel="noopener noreferrer">AkbarPutra37</a></div>
+  </div>
+
+    <!-- ============ Embedded PDF reader (Adobe Acrobat) ============ -->
+  <div class="pdf-reader-overlay" id="pdf-reader-overlay" hidden>
+    <div class="pdf-reader-bar">
+      <span class="pdf-reader-title" id="pdf-reader-title">PDF Reader</span>
+      <button class="pdf-reader-close" id="pdf-reader-close" type="button">✕ Close</button>
+    </div>
+    <div class="pdf-reader-view" id="pdf-reader-view"></div>
+  </div>
+
+<button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+    <img src="back_to_top_button1.png" alt="" width="288" height="287" loading="lazy" decoding="async">
+  </button>
+
+<script>document.documentElement.lang = 'en';</script>
+<script>document.documentElement.lang = 'en-US';</script>
+<script>
+  const backToTopButton = document.getElementById('back-to-top');
+  backToTopButton.addEventListener('click', () => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({
+      top: 0,
+      behavior: reduceMotion ? 'auto' : 'smooth'
+    });
+  });
+</script>
+
+
+<!-- ============ Embedded PDF reader: Adobe Acrobat Reader (Adobe PDF Embed API) ============ -->
+<script src="https://acrobatservices.adobe.com/view-sdk/viewer.js"></script>
+<script>
+  /* ==========================================================
+   * Embedded PDF reader powered by Adobe Acrobat Reader
+   * (Adobe PDF Embed API / Acrobat Services).
+   *
+   * REQUIRED: register a free Adobe client ID at
+   * https://developer.adobe.com/document-services/apis/pdf-embed/
+   * and paste it below. Until then, PDFs open via the browser's
+   * built-in reader inside the same embedded viewer.
+   * ========================================================== */
+  const ADOBE_ACROBAT_CLIENT_ID = 'YOUR_ADOBE_CLIENT_ID';
+
+  (function () {
+    const overlay = document.getElementById('pdf-reader-overlay');
+    const view    = document.getElementById('pdf-reader-view');
+    const titleEl = document.getElementById('pdf-reader-title');
+    const closeBtn = document.getElementById('pdf-reader-close');
+    let adobeReady = false;
+
+    document.addEventListener('adobe_dc_view_sdk.ready', function () {
+      adobeReady = true;
+    });
+
+    function showReader(name, url) {
+      titleEl.textContent = name;
+      view.innerHTML = '';
+      overlay.hidden = false;
+      document.body.classList.add('pdf-reading');
+
+      if (ADOBE_ACROBAT_CLIENT_ID !== 'YOUR_ADOBE_CLIENT_ID' && adobeReady) {
+        /* Adobe Acrobat Reader embedded view */
+        const holder = document.createElement('div');
+        holder.style.width = '100%';
+        holder.style.height = '100%';
+        view.appendChild(holder);
+        const adobeDCView = new AdobeDC.View({
+          clientId: ADOBE_ACROBAT_CLIENT_ID,
+          divId: holder.id = 'adobe-pdf-holder'
+        });
+        adobeDCView.previewFile({
+          content: { location: { url: url } },
+          metaData: { fileName: name }
+        }, {
+          embedMode: 'FULL_WINDOW',
+          showDownloadPDF: true,
+          showPrintPDF: true
+        });
+      } else {
+        /* Fallback until an Adobe client ID is set: same embedded viewer,
+           rendered by the browser's built-in PDF reader. */
+        const iframe = document.createElement('iframe');
+        iframe.src = url;
+        iframe.title = name;
+        view.appendChild(iframe);
+      }
+    }
+
+    function closeReader() {
+      overlay.hidden = true;
+      view.innerHTML = '';
+      document.body.classList.remove('pdf-reading');
+    }
+
+    /* PDF buttons open inside the embedded reader — no new tab */
+    document.querySelectorAll('.pdf-embed-link').forEach(function (link) {
+      link.addEventListener('click', function (event) {
+        event.preventDefault();
+        showReader(link.dataset.pdfName || 'PDF Document', link.dataset.pdfUrl || link.href);
+      });
+    });
+
+    closeBtn.addEventListener('click', closeReader);
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && !overlay.hidden) closeReader();
+    });
+    window.addEventListener('hashchange', function () {
+      if (!overlay.hidden) closeReader();
+    });
+  })();
+</script>
+
+<!-- ============ PWA: service worker registration ============ -->
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    });
+  }
+</script>
+<!-- ======================================================= -->
+</body>
+</html>
