@@ -314,18 +314,18 @@
   html{ scroll-padding-top: 12px; }
   .section[id]{ scroll-margin-top: 16px; }
   .install-banner{
-    position: fixed; justify-content: center; align-items: center; bottom: 24px; z-index: 1001;
+    position: fixed; left: 16px; right: 96px; bottom: 24px; z-index: 1001;
     max-width: 420px; display: flex; align-items: center; gap: 10px;
     padding: 10px 12px; border-radius: 999px;
     background: #111; color: var(--ink); border: 1px solid var(--primary);
     box-shadow: 0 6px 24px rgba(0,0,0,.6); font: 500 14px/1.3 'Inter', system-ui, sans-serif;
   }
-  .install-banner[hidden]{ display: none; justify-content: center; align-items: center; }
-  .install-banner img{ width: 32px; height: 32px; border-radius: 8px; flex: none; justify-content: center; align-items: center; }
+  .install-banner[hidden]{ display: none; }
+  .install-banner img{ width: 32px; height: 32px; border-radius: 8px; flex: none; }
   .install-banner .install-text{ flex: 1; min-width: 0; }
   .install-banner button{
     font: 600 13px 'Inter', system-ui, sans-serif; border: 0; cursor: pointer;
-    border-radius: 999px; padding: 8px 14px; -webkit-tap-highlight-color: transparent; justify-content: center; align-items: center;
+    border-radius: 999px; padding: 8px 14px; -webkit-tap-highlight-color: transparent;
   }
   .install-banner .install-go{ background: var(--secondary); color: #000; }
   .install-banner .install-x{ background: transparent; color: var(--ink-muted); padding: 8px; }
@@ -444,7 +444,7 @@
 
 <center><div class="install-banner" id="install-banner" role="dialog" aria-label="Install app" hidden>
   <img src="icons/icon-192.png" alt="" width="32" height="32">
-  <span class="install-text" id="install-text">Install English Study for quick, offline access.</span>
+  <span class="install-text" id="install-text">Install</span>
   <button class="install-go" id="install-go" type="button">Install</button>
   <button class="install-x" id="install-x" type="button" aria-label="Dismiss">✕</button>
 </div></center>
